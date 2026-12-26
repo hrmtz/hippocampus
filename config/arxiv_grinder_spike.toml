@@ -1,0 +1,114 @@
+schema_version = 1
+policy_version = "spike-0s-v1"
+max_discovered_per_cycle = 60
+max_results_per_topic = 10
+request_timeout_seconds = 30
+max_response_bytes = 4194304
+max_artifact_bytes = 1048576
+max_title_chars = 512
+max_abstract_chars = 12000
+sample_top = 5
+sample_middle = 2
+sample_bottom = 1
+
+category_allowlist = ["cs.AI", "cs.CL", "cs.CR", "cs.DB", "cs.IR", "cs.LG", "cs.SE"]
+
+title_keywords = [
+  "agent memory",
+  "long-term memory",
+  "retrieval",
+  "reflection",
+  "self-improvement",
+  "multi-agent",
+  "prompt injection",
+  "program repair",
+]
+
+abstract_keywords = [
+  "episodic memory",
+  "semantic memory",
+  "memory consolidation",
+  "retrieval augmented",
+  "retrieval-augmented",
+  "self-reflection",
+  "heterogeneous model",
+  "prompt injection",
+  "code reuse",
+  "program repair",
+]
+
+evaluation_keywords = [
+  "benchmark",
+  "baseline",
+  "evaluation",
+  "experiment",
+  "ablation",
+  "accuracy",
+  "precision",
+  "recall",
+  "latency",
+]
+
+artifact_keywords = [
+  "code is available",
+  "source code",
+  "github",
+  "repository",
+  "dataset",
+  "artifact",
+]
+
+implementation_keywords = [
+  "algorithm",
+  "architecture",
+  "framework",
+  "implementation",
+  "pipeline",
+  "system",
+  "tool",
+]
+
+risk_keywords = [
+  "position paper",
+  "opinion",
+  "closed dataset",
+  "proprietary dataset",
+  "unavailable hardware",
+  "requires gpu cluster",
+]
+
+[[topics]]
+id = "agent-memory"
+query = 'all:"agent memory" OR all:"long-term memory"'
+categories = ["cs.AI", "cs.CL"]
+enabled = true
+
+[[topics]]
+id = "retrieval-consolidation"
+query = 'all:"memory consolidation" OR all:"retrieval augmented memory"'
+categories = ["cs.AI", "cs.CL", "cs.IR"]
+enabled = true
+
+[[topics]]
+id = "reflection-improvement"
+query = 'all:"self reflection" OR all:"self improvement"'
+categories = ["cs.AI", "cs.LG"]
+enabled = true
+
+[[topics]]
+id = "heterogeneous-agents"
+query = 'all:"multi agent" AND (all:"heterogeneous" OR all:"cross model")'
+categories = ["cs.AI", "cs.CL"]
+enabled = true
+
+[[topics]]
+id = "prompt-injection-defense"
+query = 'all:"prompt injection" AND (all:"defense" OR all:"detection")'
+categories = ["cs.CR", "cs.AI", "cs.CL"]
+enabled = true
+
+[[topics]]
+id = "program-repair-reuse"
+query = 'all:"program repair" OR all:"code reuse"'
+categories = ["cs.SE", "cs.AI"]
+enabled = true

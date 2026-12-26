@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mafutsu-embed"
+version = "0.1.0"
+description = "Canonical BGE-M3 embed client/server/norm for the mafutsu repo family (hippocampus-mcp packages/mafutsu-embed)"
+readme = "README.md"
+requires-python = ">=3.11"
+# Base install is stdlib-only (urllib HTTP client + norm asserts).
+# numpy, when present in the host env, is used as an optional fast path.
+dependencies = []
+
+[project.optional-dependencies]
+server = ["fastapi>=0.111", "pydantic>=2", "uvicorn>=0.30"]
+bge-local = ["FlagEmbedding>=1.2", "torch>=2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

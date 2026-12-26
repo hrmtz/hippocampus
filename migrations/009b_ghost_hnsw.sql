@@ -1,0 +1,12 @@
+-- Retired by gh #215.
+--
+-- agent.search_ghost_ranked ranks a derived CTE with cosine distance. The
+-- former index in this file targeted the base table with vector_cosine_ops, so
+-- the function could not use it. It also diverged from the halfvec_ip_ops /
+-- <#> contract used by every armed ANN lane.
+--
+-- Keep the historical filename as an inert optional migration so existing
+-- migration ledgers remain understandable. A future ghost ANN migration must
+-- first restructure the query to expose an indexable base-table ORDER BY and
+-- prove operator/opclass parity with EXPLAIN.
+SELECT 1;

@@ -1,0 +1,49 @@
+*.egg-info/
+*.pyc
+.env
+.venv/
+__pycache__/
+dist/
+models/
+secrets/
+secrets/gcp_vision.json
+# Phase -1 repo hygiene: no data corpora / DBs / live secrets in git
+data/
+*.db
+*.sqlite
+*.sqlite3
+accounts.db
+secrets.enc.yaml
+exports/
+logs/
+
+# dual-magi-review meta-state (= per SKILL.md, gitignore recommended)
+# Campaigns write under whichever directory holds the reviewed doc, so match
+# the directory name at any depth rather than the two places it happened to
+# appear first — docs/designs/.dual-magi/ arrived untracked otherwise.
+**/.dual-magi/
+**/.dual-magi-*/
+docs/.dual-magi/
+docs/designs/.*/*.lock
+
+# ghost layer local test fixtures
+*_DELETEME.md
+migrations/.dual-magi/
+formation/
+
+# operator-local migration seed data
+migrations.local/
+
+# operator-local copies of topology-bearing artifacts
+# (r1-privacy-4, r3-privacy-3/-4) — tracked counterparts are genericized
+CLAUDE.local.md
+systemd.local/
+docs/operator/
+.venv-score/
+
+# deja-code §0 demand-sample output — embeds raw cross-repo source snippets
+# from private repos; operator-local only, never in mirror-able history (#77)
+docs/designs/deja_demand_sample_*/
+
+# macOS Finder metadata (fleet Macs: untracked .DS_Store blocks fleet-sync dirty check)
+.DS_Store

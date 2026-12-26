@@ -1,0 +1,121 @@
+{
+  "version": 2,
+  "digest_algo": "chunkfold-md5-v4",
+  "verifier_identity": "temporal-facts-digest-manifest-v2",
+  "tables": [
+    {
+      "function": "fact_digest_facts",
+      "schema": "personal",
+      "table": "extracted_facts",
+      "key": ["id"],
+      "columns": [
+        "id",
+        "conv_id",
+        "fact_text",
+        "dense",
+        "extracted_at",
+        "model_used",
+        "row_kind",
+        "disposition",
+        "lineage_id",
+        "superseded_by",
+        "retracted_at",
+        "subject_key",
+        "valid_from",
+        "valid_to",
+        "time_basis",
+        "attribution",
+        "confidence",
+        "dispute_id",
+        "decision_id"
+      ],
+      "hash_columns": ["fact_text", "dense"]
+    },
+    {
+      "function": "fact_digest_decisions",
+      "schema": "personal",
+      "table": "fact_update_decisions",
+      "key": ["decision_id"],
+      "columns": [
+        "decision_id",
+        "run_id",
+        "conv_id",
+        "candidate_ordinal",
+        "candidate_text",
+        "evidence_digest",
+        "conv_content_digest",
+        "subject_key",
+        "operation",
+        "applied_operation",
+        "downgrade_rule",
+        "target_fact_id",
+        "resulting_fact_id",
+        "target_fact_id_snap",
+        "resulting_fact_id_snap",
+        "confidence",
+        "rationale",
+        "evidence",
+        "classifier_model",
+        "prompt_version",
+        "status",
+        "claimed_by",
+        "claimed_at",
+        "created_at",
+        "applied_at"
+      ],
+      "hash_columns": ["evidence"]
+    },
+    {
+      "function": "fact_digest_extraction_state",
+      "schema": "personal",
+      "table": "fact_extraction_state",
+      "key": ["conv_id", "model_version"],
+      "columns": [
+        "conv_id",
+        "model_version",
+        "outcome",
+        "run_id",
+        "fact_count",
+        "processed_at"
+      ],
+      "hash_columns": []
+    },
+    {
+      "function": "fact_digest_disputes",
+      "schema": "personal",
+      "table": "fact_disputes",
+      "key": ["dispute_id"],
+      "columns": [
+        "dispute_id",
+        "lineage_id",
+        "opened_at",
+        "opened_by_decision",
+        "reason",
+        "resolved_at",
+        "resolved_by",
+        "resolution"
+      ],
+      "hash_columns": []
+    },
+    {
+      "function": "fact_digest_cascade_repairs",
+      "schema": "personal",
+      "table": "fact_cascade_repairs",
+      "key": ["repair_id"],
+      "columns": [
+        "repair_id",
+        "repaired_at",
+        "repair_txid",
+        "action",
+        "deleted_conv_id",
+        "deleted_fact_id",
+        "lineage_id",
+        "affected_fact_id",
+        "dispute_id",
+        "before_image",
+        "after_image"
+      ],
+      "hash_columns": ["before_image", "after_image"]
+    }
+  ]
+}
